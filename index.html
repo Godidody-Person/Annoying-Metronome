@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annoying Metronome</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Latest jQuery version (3.x) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <script src="scripts.js"></script>
+    
+    <div class="container">
+        <h1 style="margin:0;margin-top:40px;">Annoying Metronome</h1>
+        <p class="error">Warning. Very annoying. Your neighbors will hate you.</p>
+        <div class="metronome-container">
+            <div class="bar" style="position:relative;">
+                <div class="stick" id="stick">
+                </div>
+                <div class="bg"></div>
+            </div>
+
+            <div class="panel">
+                <div class="bpm">
+                    <input type="number" id="bpm">
+                </div>
+                <div class="buttons">
+                    <button onclick="change(-1)">Slower</button>
+                    <button onclick="start()" id="play">Play</button>
+                    <button onclick="change(1)">Faster</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <label for="noise">Volume Multiplier (1x - 10x 🥵)</label>
+                <input type="range" id="noise" min="1" max="30" value="1">
+                
+                <hr>
+                
+                <label for="pitch">Pitch Multiplier (760hz - 2000hz)</label>
+                <input type="range" id="pitch" min="1" max="2.63" value="1" step="0.05">
+
+                <hr>
+
+                <label for="speed">Metronome BPM (30 bpm - 1700 bpm 😱)</label>
+                <input type="range" min="30" max="1700" id="speed" value="120" style="width: 100%;">
+            </div>
+
+            <div class="panel">
+                <h3>Productivity Dashboard</h3>
+                <p id="msg">Nothing... until you start the metronome 😏.</p>
+                <button onclick="$(`#share`).toggle();shareUpdate()">Share</button>
+                <div class="panel" id="share" style="position:fixed;top:40px;width:min(100%, 700px); left:50%;transform:translateX(-50%);  display:none;z-index: 999;box-shadow: 0px 0px 0px 9999px rgba(0,0,0,0.7);">
+                    <button onclick="$(`#share`).toggle()" class="close">X</button>
+                    <h2>Share</h2>
+                    <p>Copy this...</p>
+                    <input type="text" readonly id="text">
+                    <p id="message2" class="error">First start the metronome, then share 😡</p>
+                    <hr>
+                    <p>and</p>
+
+                    <button onclick="shareProductivity('email')" id="share-email">Share via Email</button>
+                    <button onclick="shareProductivity('facebook')" id="share-facebook">Share on Facebook</button>
+                    <button onclick="shareProductivity('twitter')" id="share-twitter">Share on Twitter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
